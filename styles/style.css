@@ -1,5 +1,60 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
-.page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+/* Main layout and the default dark theme. */
+.page { min-width: 375px; color: var(--text-color); background-color: var(--page-color); background-image: var(--cover-image); background-position: center; background-size: cover; background-attachment: fixed; font-family: var(--font-main); font-size: 18px; line-height: 1.5; }
+.header, .footer { position: relative; display: grid; min-height: 100vh; min-height: 100svh; padding: 10px; }
+.header { grid-template-rows: 1fr auto 1fr; align-items: center; }
+.decorated-zone::before, .decorated-zone::after { position: absolute; width: 25px; height: 25px; content: ''; pointer-events: none; }
+.decorated-zone::before { top: 10px; right: 10px; border-top: 1px solid var(--accent-color); border-right: 1px solid var(--accent-color); }
+.decorated-zone::after { bottom: 10px; left: 10px; border-bottom: 1px solid var(--accent-color); border-left: 1px solid var(--accent-color); }
+.header__theme-menu { z-index: 1; grid-row: 1; justify-self: end; align-self: center; }
+.header__theme-menu-list { display: flex; flex-direction: column; gap: 10px; }
+.header__theme-menu-button { padding: 0 12px; border: 1px solid transparent; color: var(--accent-color); background: transparent; font: 16px/1.2 var(--font-accent); text-transform: lowercase; cursor: pointer; }
+.header__theme-menu-button:hover { border-color: color-mix(in srgb, var(--accent-color) 40%, transparent); }
+.header__theme-menu-button:focus-visible { outline: none; border-bottom-color: var(--accent-color); }
+.header__theme-menu-button_active { border-color: var(--accent-color); pointer-events: none; }
+.header__record { position: absolute; top: 10px; right: 38px; color: var(--accent-color); font: 14px/1 var(--font-accent); }
+.header__record::after { display: inline-block; width: 9px; height: 9px; margin-left: 10px; border-radius: 50%; background: var(--accent-color); content: ''; }
+.header__title, .footer__title { margin: 0; color: var(--title-color); font: 700 clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem)/0.83 var(--font-accent); letter-spacing: -0.06em; text-shadow: 4px 4px 0 var(--accent-color); }
+.header__title { grid-row: 2; justify-self: start; }
+.header__description { grid-row: 3; align-self: center; justify-self: end; max-width: 50%; }
+.title-decor { color: var(--page-color); background: var(--accent-color); font-weight: 700; }
+.header__description { padding: 0 10px; }
+.content { display: grid; gap: var(--section-gap); width: min(calc(100% - 40px), var(--content-width)); margin-inline: auto; padding-block: 60px; }
+.section { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+.section__title { color: var(--accent-color); font: 700 18px/1.3 var(--font-accent); }
+.section__cards { display: grid; gap: var(--card-gap); }
+.section__cards_reasons { grid-template-columns: 1fr; }
+.section__cards_tips { grid-template-columns: 1fr; }
+.card { display: grid; align-content: start; gap: 10px; }
+.card__title { font-size: 18px; line-height: 1.3; }
+.card__text { font-size: 18px; line-height: 1.5; }
+.section_gallery { display: grid; grid-template-columns: 1fr; }
+.section_gallery .section__title { grid-column: 1; }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.gallery__item { min-width: 0; overflow: hidden; }
+.gallery__image { display: block; width: 100%; height: 100%; max-height: 500px; object-fit: cover; }
+.footer { place-items: center; }
+.footer__title { font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem); }
+@media (min-width: 768px) {
+  :root { --section-gap: 80px; --card-gap: 20px; }
+  .header, .footer { padding: 20px; }
+  .header__theme-menu { align-self: center; }
+  .header__record { top: 20px; right: 48px; }
+  .header__title, .footer__title { font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem); }
+  .content { width: min(calc(100% - 40px), var(--content-width)); padding-block: 80px; }
+  .section__cards_reasons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .section__cards_reasons .card:first-child { grid-column: 1 / -1; }
+  .section__cards_tips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .section__cards_tips .card:first-child { grid-column: 1 / -1; }
+  .section_gallery { grid-template-columns: 1fr 2fr; }
+  .section_gallery .section__title { grid-column: 1; }
+  .gallery { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 20px; }
+  .gallery__item_wide { grid-column: span 2; }
+  .gallery__item_tall { grid-row: span 2; }
+}
+@media (min-width: 1024px) {
+  .header__description { max-width: 50%; }
+  .section__cards_reasons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .section__cards_reasons .card:first-child { grid-column: auto; }
+  .section__cards_tips .card:first-child { grid-column: auto; }
+  .gallery { grid-auto-rows: minmax(200px, auto); }
 }
