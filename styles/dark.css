@@ -1,16 +1,5 @@
-/*
-  Специально для тёмной темы при наличии класса,
-  здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
-*/
-
-:root.theme-dark {
-  /* сохраните этот селектор в приведённом виде.
-    Так стили написанные ниже будут иметь больший вес,
-    чем стили в медиазапросе предпочтений пользователя
-  */
-}
-
-.theme-dark .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
-}
+/* Explicit dark theme overrides must win over the automatic preference. */
+:root.theme-dark { color-scheme: dark; --accent-color: #ff0070; --title-color: #db00ff; --text-color: #f1b2ce; --page-color: #000028; --surface-color: #000028; --cover-image: url('../images/cover-image-dark.png'); --outline-color: #ff0070; }
+.theme-dark .page { color: var(--text-color); background-color: var(--page-color); background-image: var(--cover-image); }
+.theme-dark .header__record { display: block; }
+@media (prefers-color-scheme: light) { :root.theme-dark { color-scheme: dark; } }
