@@ -43,8 +43,8 @@
   .header__title, .footer__title { font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem); }
   .content { width: min(calc(100% - 40px), var(--content-width)); padding-block: 80px; }
   .section { grid-template-columns: 1fr 2fr; }
-  .section__cards_reasons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .section__cards_reasons .card:first-child { grid-column: 1 / -1; }
+  .section__cards_reasons { grid-template-columns: 1fr; }
+  .section__cards_reasons .card:first-child { grid-column: auto; }
   .section__cards_tips { grid-template-columns: 1fr; }
   .section__cards_tips .card:first-child { grid-column: auto; }
   .section_gallery { grid-template-columns: 1fr 2fr; }
@@ -55,7 +55,7 @@
 }
 @media (min-width: 1024px) {
   .header__description { max-width: 50%; }
-  .section__cards_reasons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .section__cards_reasons { grid-template-columns: 1fr; }
   .section__cards_reasons .card:first-child { grid-column: auto; }
   .section__cards_tips .card:first-child { grid-column: auto; }
   .gallery { grid-auto-rows: minmax(200px, auto); }
