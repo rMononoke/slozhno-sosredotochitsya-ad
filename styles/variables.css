@@ -1,4 +1,27 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+/* Shared design tokens; the dark palette is the default. */
+:root {
+  color-scheme: dark light;
+  --font-main: Arial, Helvetica, sans-serif;
+  --font-accent: 'IBM Plex mono', monospace;
+  --accent-color: #ff0070;
+  --title-color: #db00ff;
+  --text-color: #f1b2ce;
+  --page-color: #000028;
+  --surface-color: #000028;
+  --cover-image: url('../images/cover-image-dark.png');
+  --outline-color: #ff0070;
+  --section-gap: 80px;
+  --card-gap: 20px;
+  --content-width: 1024px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not(.theme-dark):not(.theme-light) {
+    --accent-color: #353430;
+    --title-color: #ffc2e6;
+    --text-color: #353430;
+    --page-color: #fff1f7;
+    --surface-color: #fff1f7;
+    --cover-image: url('../images/cover-image-light.png');
+    --outline-color: #353430;
+  }
+}
