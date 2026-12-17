@@ -1,7 +1,7 @@
 /* Shared design tokens; the dark palette is the default. */
 :root {
   color-scheme: dark light;
-  --font-main: Arial, Helvetica, sans-serif;
+  --font-main: 'IBM Plex mono', monospace;
   --font-accent: 'IBM Plex mono', monospace;
   --accent-color: #ff0070;
   --title-color: #db00ff;
