@@ -2,39 +2,86 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000028" />
     <title>Сложно сосредоточиться</title>
-    <script src="./scripts/script.js"></script>
+    <link rel="icon" href="./images/favicon.ico" sizes="any" />
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./images/mobile-icon.png" />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <link rel="stylesheet" href="./styles/globals.css" />
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/dark.css" />
+    <link rel="stylesheet" href="./styles/light.css" />
+    <script src="./scripts/script.js" defer></script>
   </head>
   <body class="page">
     <header class="header decorated-zone">
-      <nav class="header__theme-menu">
+      <nav class="header__theme-menu" aria-label="Цветовая тема">
         <ul class="header__theme-menu-list">
-          <li class="header__theme-menu-item">
-            <button
-              class="header__theme-menu-button header__theme-menu-button_type_light"
-            >
-              День
-            </button>
-          </li>
-          <li class="header__theme-menu-item">
-            <button
-              class="header__theme-menu-button header__theme-menu-button_active header__theme-menu-button_type_auto"
-              disabled
-            >
-              Авто
-            </button>
-          </li>
-          <li class="header__theme-menu-item">
-            <button
-              class="header__theme-menu-button header__theme-menu-button_type_dark"
-            >
-              Неон
-            </button>
-          </li>
+          <li class="header__theme-menu-item"><button class="header__theme-menu-button header__theme-menu-button_type_light" type="button">День</button></li>
+          <li class="header__theme-menu-item"><button class="header__theme-menu-button header__theme-menu-button_active header__theme-menu-button_type_auto" type="button" disabled>Авто</button></li>
+          <li class="header__theme-menu-item"><button class="header__theme-menu-button header__theme-menu-button_type_dark" type="button">Неон</button></li>
         </ul>
       </nav>
+      <span class="header__record" aria-hidden="true">REC</span>
+      <h1 class="header__title">СЛОЖНО<br />СОСРЕДОТОЧИТЬСЯ</h1>
+      <p class="header__description title-decor">Когда внимание рассыпается на мелочи, найти главное всё ещё возможно.</p>
     </header>
+
+    <main class="content">
+      <section class="section section_reasons" aria-labelledby="reasons-title">
+        <h2 class="section__title" id="reasons-title">Почему сосредоточиться так сложно</h2>
+        <div class="section__cards section__cards_reasons">
+          <article class="card">
+            <h3 class="card__title title-decor">Многозадачность</h3>
+            <p class="card__text">Чем больше дел мы пытаемся удержать в голове одновременно, тем труднее заметить, что действительно важно. Мозг переключается между задачами и тратит силы на каждое новое начало.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title title-decor">Еда</h3>
+            <p class="card__text">Сложно сосредоточиться, когда голод отвлекает от работы. Но и слишком плотный обед может клонить в сон. Простая еда и вода помогают поддерживать ровный темп.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title title-decor">Гаджеты</h3>
+            <p class="card__text">Каждое уведомление обещает что-то важное, но чаще всего просто прерывает мысль. Если убрать телефон из поля зрения и отключить лишние сигналы, вернуться к задаче становится проще.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section_tips" aria-labelledby="tips-title">
+        <h2 class="section__title" id="tips-title">Что помогает сосредоточиться</h2>
+        <div class="section__cards section__cards_tips">
+          <article class="card">
+            <h3 class="card__title title-decor">Прогулка</h3>
+            <p class="card__text">Небольшая прогулка переключает внимание и помогает передохнуть. После неё часто легче вернуться к сложной задаче и увидеть решение свежим взглядом.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title title-decor">Гигиена сна</h3>
+            <p class="card__text">Регулярный режим сна поддерживает память и внимание. Проветрить комнату, отложить телефон и лечь примерно в одно время — небольшие шаги, которые помогают восстановиться.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title title-decor">Отдых</h3>
+            <p class="card__text">Перерывы помогают не выгорать и сохранять концентрацию. Попробуйте заранее определить время для работы и отдыха, а затем ненадолго сменить занятие.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section_gallery" aria-labelledby="gallery-title">
+        <h2 class="section__title" id="gallery-title">А если не получается?</h2>
+        <ul class="gallery" aria-label="Галерея изображений">
+          <li class="gallery__item gallery__item_wide"><img class="gallery__image" src="./images/sunset.png" alt="Закатное небо в розовых и оранжевых тонах" loading="lazy" /></li>
+          <li class="gallery__item"><img class="gallery__image" src="./images/ice-cream.png" alt="Рожок с мороженым" loading="lazy" /></li>
+          <li class="gallery__item gallery__item_tall"><img class="gallery__image" src="./images/tape.png" alt="Кассета с аудиоплёнкой" loading="lazy" /></li>
+          <li class="gallery__item"><img class="gallery__image" src="./images/books.png" alt="Книги на полке" loading="lazy" /></li>
+          <li class="gallery__item gallery__item_wide"><img class="gallery__image" src="./images/street.png" alt="Городская улица" loading="lazy" /></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer decorated-zone">
+      <h2 class="footer__title">СЛОЖНО<br />СОСРЕДОТОЧИТЬСЯ</h2>
+    </footer>
   </body>
 </html>
